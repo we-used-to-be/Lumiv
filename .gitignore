@@ -1,0 +1,8 @@
+/tools
+/build/
+/dist/
+/target/
+__pycache__/
+*.pyc
+.env
+.env.*

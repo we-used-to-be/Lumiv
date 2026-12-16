@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Luma video document</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fdfefe"/><stop offset=".55" stop-color="#eef5fc"/><stop offset="1" stop-color="#dce9f7"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".6" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e3eaf0"/><stop offset=".5" stop-color="#adbdcb"/><stop offset="1" stop-color="#98aabd"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e1e8ed"/><stop offset=".55" stop-color="#cbd7e2"/><stop offset="1" stop-color="#b6c5d4"/>
+    </linearGradient>
+    <linearGradient id="film" x1="0" y1="0" x2=".88" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#827dde"/><stop offset=".44" stop-color="#625dc8"/><stop offset="1" stop-color="#493e9f"/>
+    </linearGradient>
+    <linearGradient id="film-shine" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e6e6ff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2=".6" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e9efff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="151%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="flap-shadow" x="-25%" y="-24%" width="153%" height="155%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="card-shadow" x="-16%" y="-20%" width="135%" height="148%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <g id="holes">
+      <rect x="0" y="0" width="11" height="11" rx="2.3"/>
+      <rect x="0" y="22" width="11" height="11" rx="2.3"/>
+      <rect x="0" y="44" width="11" height="11" rx="2.3"/>
+      <rect x="0" y="66" width="11" height="11" rx="2.3"/>
+    </g>
+  </defs>
+  <path d="M58 17 H166 L213 70 V217 Q213 237 193 237H58 Q39 237 39 218V38Q39 17 58 17Z" transform="translate(1 4)" fill="#223951" fill-opacity=".24" filter="url(#shadow)"/>
+  <path d="M59 16 H165 L214 68 V216 Q214 235 195 235H58 Q39 235 39 216V37Q39 16 59 16Z" fill="url(#paper)" stroke="url(#rim)" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M60 19H164L211 69V214Q211 232 194 232H60Q42 232 42 215V38Q42 19 60 19Z" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="2"/>
+  <path d="M165 17 L213 69 H180 Q165 69 165 53Z" transform="translate(0 3)" fill="#415b73" fill-opacity=".30" filter="url(#flap-shadow)"/>
+  <path d="M165 16 L214 68 H181 Q165 68 165 52Z" fill="url(#fold)" stroke="#b7c5d2" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M166 17L212 66" fill="none" stroke="#f5faff" stroke-width="1.6" stroke-opacity=".7"/>
+  <rect x="56" y="106" width="142" height="103" rx="16" fill="#27244e" opacity=".19" filter="url(#card-shadow)"/>
+  <rect x="55" y="102" width="144" height="102" rx="15" fill="url(#film)" stroke="#9e9be4" stroke-width="1.2"/>
+  <path d="M70 103H185Q198 103 198 118V137Q123 114 56 136V117Q56 103 70 103Z" fill="url(#film-shine)"/>
+  <g fill="#f0f4ff">
+    <use href="#holes" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#holes" x="65" y="115"/>
+    <use href="#holes" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#holes" x="178" y="115"/>
+  </g>
+  <path d="M110 132Q110 126 116 129L151 148Q157 152 151 156L116 178Q110 182 110 175Z" fill="url(#play)"/>
+</svg>

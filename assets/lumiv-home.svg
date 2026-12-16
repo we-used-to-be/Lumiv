@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1552 975" width="1552" height="975">
+  <title>Lumiv startup backdrop</title>
+  <defs>
+    <linearGradient id="navy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#0d1128"/>
+      <stop offset=".48" stop-color="#0d112c"/>
+      <stop offset="1" stop-color="#1a1250"/>
+    </linearGradient>
+    <radialGradient id="left" gradientUnits="userSpaceOnUse" cx="-65" cy="776" r="555"
+                    gradientTransform="matrix(1 0 0 .94 0 47)">
+      <stop stop-color="#054dbb" stop-opacity=".92"/>
+      <stop offset=".25" stop-color="#053677" stop-opacity=".71"/>
+      <stop offset=".56" stop-color="#06265c" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#061b50" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="right" gradientUnits="userSpaceOnUse" cx="1615" cy="770" r="562"
+                    gradientTransform="matrix(1 0 0 .87 0 101)">
+      <stop stop-color="#6422d9" stop-opacity=".89"/>
+      <stop offset=".24" stop-color="#4823ae" stop-opacity=".69"/>
+      <stop offset=".56" stop-color="#2e1b88" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#25167e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="underside" gradientUnits="userSpaceOnUse" x1="0" y1="840" x2="1552" y2="980">
+      <stop stop-color="#071c48" stop-opacity=".49"/>
+      <stop offset=".45" stop-color="#0c2056" stop-opacity=".51"/>
+      <stop offset="1" stop-color="#101340" stop-opacity=".63"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" x2="1552" y1="0" y2="0">
+      <stop stop-color="#36c9ff"/>
+      <stop offset=".155" stop-color="#2776ff"/>
+      <stop offset=".465" stop-color="#2149e7"/>
+      <stop offset=".62" stop-color="#3943ef"/>
+      <stop offset=".82" stop-color="#7042ff"/>
+      <stop offset="1" stop-color="#b56dff"/>
+    </linearGradient>
+    <filter id="bloom" x="-.2" y="-.5" width="1.4" height="2">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="inner" x="-.15" y="-.4" width="1.3" height="1.8">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <path id="sweep" d="M-45 731 C260 837 493 944 771 944 C1074 944 1345 815 1597 728"/>
+  </defs>
+  <rect width="1552" height="975" fill="url(#navy)"/>
+  <rect width="1552" height="975" fill="url(#left)"/>
+  <rect width="1552" height="975" fill="url(#right)"/>
+  <path d="M-45 731 C260 837 493 944 771 944 C1074 944 1345 815 1597 728 V1000 H-45Z" fill="url(#underside)"/>
+  <use href="#sweep" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sweep" fill="none" stroke="url(#rim)" stroke-width="24" opacity=".64" filter="url(#bloom)"/>
+  <use href="#sweep" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sweep" fill="none" stroke="url(#rim)" stroke-width="7" opacity=".57" filter="url(#inner)"/>
+  <use href="#sweep" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sweep" fill="none" stroke="url(#rim)" stroke-width="2.2" opacity=".86"/>
+</svg>
