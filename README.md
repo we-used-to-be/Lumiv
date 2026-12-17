@@ -2,9 +2,9 @@
 
 [English](README_EN.md) · [版本记录](CHANGELOG.md) · [问题反馈](https://github.com/we-used-to-be/Lumiv/issues) · [参与项目](CONTRIBUTING.md)
 
-**用同一个 Windows 窗口看图、播放本地视频。**
+**基于 Rust 编写的极简、极轻、极速的 Windows 图片与视频一体查看器**
 
-Lumiv 使用 Rust 和 Windows 原生图形、媒体接口。**主程序仅 917 KiB**，运行时无需联网。拖入文件即可浏览同一文件夹中的图片或视频，不写回原文件，也不会自动更改默认应用。
+Lumiv 使用 Windows 原生图形和媒体接口。**主程序仅 917 KiB**，运行时无需联网。拖入文件即可浏览同一文件夹中的图片或视频，不写回原文件，也不会自动更改默认应用。
 
 | 0.1.0 · Windows 11 | 窗口出现 | 内容显示 |
 | --- | ---: | ---: |
