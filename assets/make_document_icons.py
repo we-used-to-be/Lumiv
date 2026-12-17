@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 ASSETS = Path(__file__).resolve().parent
 SIZES = (16, 24, 32, 48, 64, 128, 256)
 APP_SIZES = (16, 20, 24, 28, 30, 32, 36, 40, 42, 48, 60, 64, 72, 96, 128, 256)
-STEMS = ("document-photo", "document-video", "luma")
+STEMS = ("document-photo", "document-video", "lumiv")
 
 
 def mark_svg():
@@ -23,9 +23,9 @@ def mark_svg():
     # The viewBox frames the same two cards more tightly for the title bar.
     ns = "http://www.w3.org/2000/svg"
     ET.register_namespace("", ns)
-    root = ET.parse(ASSETS/"luma.svg").getroot()
+    root = ET.parse(ASSETS/"lumiv.svg").getroot()
     defs = root.find(f"{{{ns}}}defs")
-    mark = next(x for x in root.iter() if x.get("id") == "luma-mark")
+    mark = next(x for x in root.iter() if x.get("id") == "lumiv-mark")
     assert defs is not None
     source = ET.Element(f"{{{ns}}}svg", {"viewBox": "70 73 380 380",
                                          "width": "1024", "height": "1024"})
@@ -45,20 +45,20 @@ def mark_svg():
     source.append(defs)
     source.append(mark)
     ET.indent(source, space="  ")
-    (ASSETS/"luma-mark.svg").write_bytes(ET.tostring(source, encoding="utf-8")+b"\n")
+    (ASSETS/"lumiv-mark.svg").write_bytes(ET.tostring(source, encoding="utf-8")+b"\n")
 
 
 def taskbar_svg():
     # Center the approved card-only markup in a shell-sized square, covering
     # ~89% of the frame's width. Leave the already approved title/launch
     # artwork and Explorer's white plate in their separate resources.
-    path = ASSETS/"luma-mark.svg"
+    path = ASSETS/"lumiv-mark.svg"
     xml = path.read_bytes()
     frame = b'viewBox="70 73 380 380"'
     if xml.count(frame) != 1:
         raise ValueError("Unexpected in-app icon framing")
     data = xml.replace(frame, b'viewBox="62.5 65.5 395 395"')
-    (ASSETS/"luma-taskbar.svg").write_bytes(data)
+    (ASSETS/"lumiv-taskbar.svg").write_bytes(data)
 
 
 
@@ -72,8 +72,8 @@ def raster(stem, temporary):
          f"--export-filename={out}"], check=True)
     with Image.open(out) as source:
         art = source.convert("RGBA")
-    sizes = APP_SIZES if stem.startswith("luma") else SIZES
-    sample = Image.Resampling.BOX if stem in ("luma-mark", "luma-taskbar") else Image.Resampling.LANCZOS
+    sizes = APP_SIZES if stem.startswith("lumiv") else SIZES
+    sample = Image.Resampling.BOX if stem in ("lumiv-mark", "lumiv-taskbar") else Image.Resampling.LANCZOS
     return {n: art.resize((n,n), sample) for n in sizes}
 
 
@@ -98,9 +98,9 @@ def preview(layers, dest):
     h1=ImageFont.truetype("DejaVuSans.ttf",29)
     h2=ImageFont.truetype("DejaVuSans.ttf",17)
     label=ImageFont.truetype("DejaVuSans.ttf",12)
-    d.text((35,22),"Luma  /  Icon collection",font=h1,fill="#253450")
+    d.text((35,22),"Lumiv  /  Icon collection",font=h1,fill="#253450")
     d.text((36,63),"Vector redraws and native-size renderings",font=h2,fill="#546884")
-    names=["Image file","Video file","Luma.exe","In-app mark"]
+    names=["Image file","Video file","Lumiv.exe","In-app mark"]
     for i,label_ in enumerate(names):
         x=26+i*249
         d.rounded_rectangle((x,112,x+239,355),radius=20,fill="#18212e" if i==3 else "#f7fafe")
@@ -129,7 +129,7 @@ if __name__ == "__main__":
     if "--taskbar-only" in argv:
         taskbar_svg()
         with TemporaryDirectory() as directory:
-            group("luma-taskbar", raster("luma-taskbar", Path(directory)))
+            group("lumiv-taskbar", raster("lumiv-taskbar", Path(directory)))
         raise SystemExit
     mark_svg()
     taskbar_svg()
@@ -138,15 +138,15 @@ if __name__ == "__main__":
         temp = Path(directory)
         files = [raster(stem,temp) if "--all" in argv else current_group(stem)
                  for stem in STEMS[:2]]
-        exterior = raster("luma",temp)
-        mark = raster("luma-mark",temp)
-        taskbar = raster("luma-taskbar",temp)
+        exterior = raster("lumiv",temp)
+        mark = raster("lumiv-mark",temp)
+        taskbar = raster("lumiv-taskbar",temp)
     if "--all" in argv:
         for stem, icons in zip(STEMS[:2],files):
             group(stem,icons)
-    group("luma",exterior)
-    group("luma-mark",mark)
-    group("luma-taskbar",taskbar)
-    mark[256].save(ASSETS/"luma-mark.png", format="PNG", optimize=True)
+    group("lumiv",exterior)
+    group("lumiv-mark",mark)
+    group("lumiv-taskbar",taskbar)
+    mark[256].save(ASSETS/"lumiv-mark.png", format="PNG", optimize=True)
     if args:
         preview(files+[exterior,mark],args[0])

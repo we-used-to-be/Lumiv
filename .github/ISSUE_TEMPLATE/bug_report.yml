@@ -1,0 +1,44 @@
+name: 故障反馈
+description: 报告看图、播放、界面或安装问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请勿上传私人媒体或含个人路径的日志。疑似漏洞请先阅读[安全反馈说明](https://github.com/we-used-to-be/Lumiv/security/policy)。
+  - type: input
+    id: environment
+    attributes:
+      label: Lumiv 和 Windows 版本
+      placeholder: Lumiv 0.1.0，Windows 11 24H2 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: 使用方式
+      options:
+        - 便携版
+        - 安装版
+        - 自行构建
+        - 其他或不确定
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现？
+      description: 从启动程序写起，包括打开方式、操作顺序和发生频率。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期和实际结果
+      description: 如果显示错误码，请一并提供。
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: 媒体和显示环境（如适用）
+      description: 文件格式、分辨率、音视频编码、系统播放器表现或屏幕缩放比例。

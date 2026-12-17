@@ -23,5 +23,5 @@ fn main() {
 }
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("Luma targets Windows 10/11 x64.");
+    eprintln!("Lumiv targets Windows 10/11 x64.");
 }

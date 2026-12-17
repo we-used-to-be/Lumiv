@@ -11,8 +11,8 @@ use windows::{
 
 const CLASSES: &str = "Software\\Classes";
 const REGISTERED: &str = "Software\\RegisteredApplications";
-const CAPABILITIES: &str = "Software\\LumaViewer\\Capabilities";
-const NAME: &str = "LumaViewer";
+const CAPABILITIES: &str = "Software\\LumivViewer\\Capabilities";
+const NAME: &str = "LumivViewer";
 struct Key(HKEY);
 impl Drop for Key {
     fn drop(&mut self) {
@@ -68,8 +68,8 @@ unsafe fn register() -> Result<()> {
         .filter(|e| !e.contains('"'))
         .ok_or_else(|| Error::from(E_INVALIDARG))?;
     for (id, label, exts, ico) in [
-        (PHOTO_PROGID, "Luma 图片", PHOTO_EXTS, PHOTO_ICON),
-        (MOVIE_PROGID, "Luma 视频", MOVIE_EXTS, MOVIE_ICON),
+        (PHOTO_PROGID, "Lumiv 图片", PHOTO_EXTS, PHOTO_ICON),
+        (MOVIE_PROGID, "Lumiv 视频", MOVIE_EXTS, MOVIE_ICON),
     ] {
         let base = format!("{CLASSES}\\{id}");
         set(&base, "", label)?;
@@ -88,11 +88,11 @@ unsafe fn register() -> Result<()> {
             set(&format!("{CAPABILITIES}\\FileAssociations"), ext, id)?;
         }
     }
-    set(CAPABILITIES, "ApplicationName", "Luma")?;
+    set(CAPABILITIES, "ApplicationName", "Lumiv")?;
     set(
         CAPABILITIES,
         "ApplicationDescription",
-        "Luma 本地图片与视频查看器",
+        "Lumiv 本地图片与视频查看器",
     )?;
     set(REGISTERED, NAME, CAPABILITIES)?;
     Ok(())
@@ -138,19 +138,19 @@ pub unsafe fn handle_cli() -> bool {
                 .all(|&id| LoadIconW(h, PCWSTR(id as usize as *const u16)).is_ok())
         });
         if !have_icons {
-            let _=MessageBoxW(None,w!("此构建不含文件图标资源，未登记。请使用完整便携包，或用 Windows SDK 资源编译器重新构建。"),w!("Luma"),MB_OK|MB_ICONWARNING);
+            let _=MessageBoxW(None,w!("此构建不含文件图标资源，未登记。请使用完整便携包，或用 Windows SDK 资源编译器重新构建。"),w!("Lumiv"),MB_OK|MB_ICONWARNING);
             return true;
         }
     }
     let text = if remove {
-        w!("移除 Luma 的打开方式登记？如果曾把 Luma 设为默认程序，请在 Windows 设置中重新选择。不会删除媒体文件。")
+        w!("移除 Lumiv 的打开方式登记？如果曾把 Lumiv 设为默认程序，请在 Windows 设置中重新选择。不会删除媒体文件。")
     } else {
-        w!("将 Luma 加入当前用户的「打开方式」和「默认应用」候选？不会更改现有默认程序。请选择一个不会移动的 Luma.exe 位置。")
+        w!("将 Lumiv 加入当前用户的「打开方式」和「默认应用」候选？不会更改现有默认程序。请选择一个不会移动的 Lumiv.exe 位置。")
     };
     if MessageBoxW(
         None,
         text,
-        w!("Luma · 打开方式"),
+        w!("Lumiv · 打开方式"),
         MB_OKCANCEL | MB_ICONQUESTION | MB_DEFBUTTON2,
     ) != IDOK
     {
@@ -160,13 +160,13 @@ pub unsafe fn handle_cli() -> bool {
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None);
     match result {
         Ok(()) if !remove => {
-            let _=MessageBoxW(None,w!("已登记 Luma，默认程序没有更改。若想使用新的文件图标，请在 Windows「设置 → 应用 → 默认应用」按扩展名选用 Luma。"),w!("Luma"),MB_OK|MB_ICONINFORMATION);
+            let _=MessageBoxW(None,w!("已登记 Lumiv，默认程序没有更改。若想使用新的文件图标，请在 Windows「设置 → 应用 → 默认应用」按扩展名选用 Lumiv。"),w!("Lumiv"),MB_OK|MB_ICONINFORMATION);
         }
         Ok(()) => {
             let _ = MessageBoxW(
                 None,
-                w!("已移除 Luma 的打开方式登记。"),
-                w!("Luma"),
+                w!("已移除 Lumiv 的打开方式登记。"),
+                w!("Lumiv"),
                 MB_OK | MB_ICONINFORMATION,
             );
         }
@@ -174,10 +174,10 @@ pub unsafe fn handle_cli() -> bool {
             let _ = MessageBoxW(
                 None,
                 &HSTRING::from(format!(
-                    "操作未全部完成（{:08X}）。可重新运行登记，或用移除脚本清理 Luma 的登记项。",
+                    "操作未全部完成（{:08X}）。可重新运行登记，或用移除脚本清理 Lumiv 的登记项。",
                     e.code().0
                 )),
-                w!("Luma"),
+                w!("Lumiv"),
                 MB_OK | MB_ICONWARNING,
             );
         }

@@ -114,11 +114,32 @@ def versioned_zip(path, payload):
             z.writestr(zi, data)
     with ZipFile(path) as z:
         if z.testzip() or set(z.namelist()) != set(payload) or any(z.read(n) != d for n, d in payload.items()):
-            raise Blocked("Portable ZIP differs from release inputs.")
+            raise Blocked(f"{path.name} differs from release inputs.")
 
 
 def manifest(payload):
     return "".join(f"{sha256(data).hexdigest()}  {name}\n" for name, data in sorted(payload.items())).encode()
+
+
+def source_zip(path, allow, offline):
+    # Keep the audited project snapshot separate from Cargo's locked dependencies.
+    payload = {name: (ROOT / name).read_bytes() for name in allow}
+    if ".cargo/config.toml" in allow or any(name.startswith("vendor/") for name in allow):
+        raise Blocked("Source packaging would overwrite project files.")
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        vendor = Path(tmp) / "vendor"
+        run("cargo", "vendor", "--locked", "--versioned-dirs",
+            *(["--offline"] if offline else []), str(vendor))
+        for item in vendor.rglob("*"):
+            if item.is_symlink():
+                raise Blocked("Unexpected symlink in vendored dependencies.")
+            if item.is_file():
+                payload[item.relative_to(tmp).as_posix()] = item.read_bytes()
+        payload[".cargo/config.toml"] = (
+            b'[source.crates-io]\nreplace-with = "vendored-sources"\n\n'
+            b'[source.vendored-sources]\ndirectory = "vendor"\n'
+        )
+        versioned_zip(path, payload)
 
 
 def build(target, offline):
@@ -139,7 +160,34 @@ def build(target, offline):
         env["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(flags)
     run("cargo", "build", "--locked", "--release", "--target", target, *(["--offline"] if offline else []), env=env)
     base = Path(env.get("CARGO_TARGET_DIR", ROOT / "target"))
-    return ROOT / base / target / "release/luma.exe"
+    return ROOT / base / target / "release/lumiv.exe"
+
+
+def portable_payload(allow, app_data):
+    payload = {
+        "Lumiv.exe": app_data,
+        "README.md": (ROOT / "docs/portable.md").read_bytes(),
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
+    }
+    for item in sorted(allow):
+        if item.startswith("notices/"):
+            payload[item] = (ROOT / item).read_bytes()
+        elif item in {"Register-Open-With.cmd", "Unregister-Open-With.cmd"}:
+            payload[item] = (ROOT / item).read_text(encoding="utf-8").replace("\n", "\r\n").encode()
+    payload["SHA256SUMS.txt"] = manifest(payload)
+    return payload
+
+
+def verify_installer(sevenzip, installer, payload):
+    run(sevenzip, "t", str(installer))
+    for member, portable in (
+        ("Lumiv.stage", "Lumiv.exe"),
+        ("notices/Lumiv-GPL.txt", "LICENSE"),
+        ("notices/Lumiv.md", "notices/Lumiv.md"),
+    ):
+        inner = subprocess.check_output([sevenzip, "e", "-so", str(installer), member])
+        if inner != payload[portable]:
+            raise Blocked(f"NSIS {member} differs from the portable package.")
 
 
 def main():
@@ -173,21 +221,18 @@ def main():
     dest.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="release-check-", dir=dest.parent) as temp:
         stage = Path(temp)
-        pack = stage / f"Luma-{version}-Windows-x64-portable.zip"
-        installer = stage / f"Luma-{version}-Setup.exe"
-        payload = {"Luma.exe": app_data}
-        for item in sorted(allow):
-            if item.startswith("notices/") or item in {"README.md", "Register-Open-With.cmd", "Unregister-Open-With.cmd"}:
-                payload[item] = (ROOT / item).read_bytes()
-        payload["SHA256SUMS.txt"] = manifest(payload)
+        pack = stage / f"Lumiv-{version}-Windows-x64-portable.zip"
+        source = stage / f"Lumiv-{version}-source.zip"
+        source_zip(source, allow, args.offline)
+        installer = stage / f"Lumiv-{version}-Setup.exe"
+        payload = portable_payload(allow, app_data)
         versioned_zip(pack, payload)
         prefix = "/" if os.name == "nt" else "-"
-        run(args.makensis, prefix+"WX", prefix+f"DAPP_EXE={app}", prefix+f"DSETUP_OUT={installer}", prefix+"DLUMA_SETUP_ZLIB", "Luma.nsi", cwd=ROOT / "installer")
+        run(args.makensis, prefix+"INPUTCHARSET", "UTF8", prefix+"WX",
+            prefix+f"DAPP_EXE={app}", prefix+f"DSETUP_OUT={installer}",
+            prefix+"DLUMIV_SETUP_ZLIB", "Lumiv.nsi", cwd=ROOT / "installer")
         pe_validate(installer.read_bytes(), version, True)
-        run(args.sevenzip, "t", str(installer))
-        inner = subprocess.check_output([args.sevenzip, "e", "-so", str(installer), "Luma.stage"])
-        if inner != app_data:
-            raise Blocked("NSIS payload differs from the portable application.")
+        verify_installer(args.sevenzip, installer, payload)
         notice = stage / "INSTALLER-NOTICES.md"
         shutil.copyfile(ROOT / "notices/INSTALLER-NOTICES.md", notice)
         # Build provenance and license file are shipped alongside the executable.
@@ -198,7 +243,7 @@ def main():
             + subprocess.check_output(["rustc", "--version"], text=True) + "NSIS " + nsis_version + " (zlib)\n",
             encoding="utf-8",
         )
-        files = [pack, installer, notice, summary]
+        files = [source, pack, installer, notice, summary]
         (stage / "SHA256SUMS.txt").write_bytes(manifest({p.name: p.read_bytes() for p in files}))
         stage.rename(dest)
     print(f"Validated {version} candidates: portable and Setup contain identical application data.")

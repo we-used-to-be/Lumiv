@@ -1442,8 +1442,8 @@ pub const PHOTO_EXTS: &[&str] = &[
 pub const MOVIE_EXTS: &[&str] = &[
     ".mp4", ".m4v", ".mov", ".mkv", ".avi", ".wmv", ".webm", ".mpg", ".mpeg",
 ];
-pub const PHOTO_PROGID: &str = "LumaViewer.Image";
-pub const MOVIE_PROGID: &str = "LumaViewer.Video";
+pub const PHOTO_PROGID: &str = "LumivViewer.Image";
+pub const MOVIE_PROGID: &str = "LumivViewer.Video";
 pub const PHOTO_ICON: u32 = 101;
 pub const MOVIE_ICON: u32 = 102;
 pub fn open_command(exe: &str) -> String {
@@ -1463,13 +1463,13 @@ mod assoc_tests {
             }
         }
         assert_eq!(
-            document_icon("D:\\照片 #2\\Luma.exe", PHOTO_ICON),
-            "\"D:\\照片 #2\\Luma.exe\",-101"
+            document_icon("D:\\照片 #2\\Lumiv.exe", PHOTO_ICON),
+            "\"D:\\照片 #2\\Lumiv.exe\",-101"
         );
-        assert!(document_icon("Luma.exe", MOVIE_ICON).ends_with(",-102"));
+        assert!(document_icon("Lumiv.exe", MOVIE_ICON).ends_with(",-102"));
         assert_eq!(
-            open_command("D:\\Portable files\\Luma.exe"),
-            "\"D:\\Portable files\\Luma.exe\" \"%1\""
+            open_command("D:\\Portable files\\Lumiv.exe"),
+            "\"D:\\Portable files\\Lumiv.exe\" \"%1\""
         );
     }
 }

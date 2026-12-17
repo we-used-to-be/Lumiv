@@ -274,7 +274,7 @@ impl Render {
             home_backdrop: Default::default(),
             video: None,
             glass: None,
-            glass_enabled: hw && std::env::var_os("LUMA_NO_BLUR").is_none(),
+            glass_enabled: hw && std::env::var_os("LUMIV_NO_BLUR").is_none(),
             ink,
             end_stop_triangle,
             fonts,
@@ -602,7 +602,7 @@ impl Render {
     }
     unsafe fn home_symbol(&self, b: Box2, kind: usize, opacity: f32) {
         let pt = |x: f32, y: f32| (b.x + b.w * x, b.y + b.h * y);
-        let accent = if kind == 0 { 0xffffff } else { 0x9aaef8 };
+        let accent = if kind == 0 { 0x102750 } else { 0x9aaef8 };
         let weight = (b.w * 0.077).clamp(1., 1.65);
         let draw = |a: (f32, f32), z: (f32, f32)| {
             self.line(pt(a.0, a.1), pt(z.0, z.1), weight, accent, opacity * 0.99)
@@ -685,7 +685,7 @@ impl Render {
             }
         }
         if let Some(brand) = self.home_mark.get_or_init(|| {
-            self.home_bitmap(include_bytes!("../assets/luma-mark.png"), 256 * 256 * 4)
+            self.home_bitmap(include_bytes!("../assets/lumiv-mark.png"), 256 * 256 * 4)
                 .ok()
         }) {
             let snap = |value: f32| (value * self.dpi).round() / self.dpi;
@@ -719,7 +719,7 @@ impl Render {
         );
         let b = v.layout.bar;
         let hot = v.hover == Some(Action::Open);
-        self.fill(b, ui.open_radius, if hot { 0x368cfe } else { 0x1378f8 }, 1.);
+        self.fill(b, ui.open_radius, if hot { 0xa3caff } else { 0x87b6fa }, 1.);
         self.stroke(
             b,
             ui.open_radius,
@@ -732,7 +732,7 @@ impl Render {
         );
         let (folder, label) = ui.open_content();
         self.home_symbol(folder, 0, 1.);
-        self.text("打开文件", label, [6, 6, 19][density], 0xffffff, 1.);
+        self.text("打开文件", label, [6, 6, 19][density], 0x102750, 1.);
         let q = ui.divider;
         let b = ui.toggle;
         let y = q.y + q.h * 0.5;

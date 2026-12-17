@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0Luma.exe" --register-open-with
+start "" "%~dp0Lumiv.exe" --register-open-with

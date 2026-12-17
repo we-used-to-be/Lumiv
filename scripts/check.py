@@ -117,6 +117,11 @@ def inspect(name, blob, assets):
 
 def prep(allowed, assets, initial=False):
     names = {clean_path(x.decode()) for x in git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0") if x}
+    # An unstaged rename leaves its old path in Git's index. Only ignore
+    # explicitly retired paths that are actually absent from the working tree.
+    if names - allowed:
+        historical, _ = policy(historical=True)
+        names -= {n for n in (names - allowed) & historical if not os.path.lexists(ROOT / n)}
     if names != allowed:
         raise Blocked(f"Upload set mismatch: {len(names - allowed)} extra, {len(allowed - names)} missing. Check scripts/files.txt and Git status.")
     for name in sorted(names):
@@ -177,16 +182,21 @@ def versions():
     if not __debug__:
         raise Blocked("Run with normal Python, not -O/PYTHONOPTIMIZE.")
     cargo = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
+    if cargo["package"].get("license") != "GPL-3.0-only":
+        raise Blocked("Cargo license must match the Lumiv GPLv3 notice.")
+    license_digest = sha256((ROOT / "LICENSE").read_bytes()).hexdigest()
+    if license_digest != "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986":
+        raise Blocked("LICENSE differs from the GNU GPLv3 text.")
     version = cargo["package"]["version"]
     assert re.fullmatch(r"\d+\.\d+\.\d+", version)
     lock = tomllib.loads((ROOT / "Cargo.lock").read_text(encoding="utf-8"))
-    assert [p["version"] for p in lock["package"] if p["name"] == "luma"] == [version]
+    assert [p["version"] for p in lock["package"] if p["name"] == "lumiv"] == [version]
     rc = (ROOT / "assets/win.rc").read_text(encoding="utf-8")
     dotted = re.escape(version)
     numbers = version.replace(".", ",") + ",0"
     assert all(re.search(rf"(?mi)^\s*{key}\s+{numbers}\s*$", rc) for key in ("FILEVERSION", "PRODUCTVERSION"))
     assert all(re.search(rf'VALUE "{key}", "{dotted}"', rc) for key in ("FileVersion", "ProductVersion"))
-    assert f'!define VERSION "{version}"' in (ROOT / "installer/Luma.nsi").read_text(encoding="utf-8")
+    assert f'!define VERSION "{version}"' in (ROOT / "installer/Lumiv.nsi").read_text(encoding="utf-8")
     return version
 
 

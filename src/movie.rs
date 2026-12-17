@@ -185,7 +185,7 @@ impl Movie {
             .and_then(|v| v.to_str())
             .unwrap_or_default()
             .to_ascii_lowercase();
-        let hint = BSTR::from(format!("luma-input.{ext}").as_str());
+        let hint = BSTR::from(format!("lumiv-input.{ext}").as_str());
         stage(
             m.engine.SetPreload(MF_MEDIA_ENGINE_PRELOAD_AUTOMATIC),
             "配置预加载",

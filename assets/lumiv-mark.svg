@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="62.5 65.5 395 395" width="1024" height="1024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 73 380 380" width="1024" height="1024">
   <defs>
     <linearGradient id="film" x1=".05" y1=".05" x2=".95" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#70adf8" />
@@ -46,7 +46,7 @@
       <rect x="91" y="130" width="251" height="193" rx="47" />
     </clipPath>
   </defs>
-  <g id="luma-mark">
+  <g id="lumiv-mark">
     <g transform="rotate(10 311 315)">
       <rect x="140" y="190" width="282" height="209" rx="57" fill="url(#film)" stroke="url(#film-rim)" stroke-width="1.25" />
       <path d="M363 221H378Q384 221 384 227V241Q384 248 378 248H363Q357 248 357 242V228Q357 221 363 221Z" fill="#eff4ff" opacity=".9" />

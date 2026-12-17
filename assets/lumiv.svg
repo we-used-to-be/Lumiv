@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
-  <title>Luma</title>
+  <title>Lumiv</title>
   <defs>
     <linearGradient id="base" x1=".14" y1="0" x2=".87" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#ffffff"/><stop offset=".56" stop-color="#fafbfe"/><stop offset="1" stop-color="#ebeff6"/>
@@ -47,7 +47,7 @@
   <rect x="49" y="46" width="414" height="420" rx="112" fill="url(#base)" stroke="url(#frame)" stroke-width="1.7"/>
   <g clip-path="url(#plate)">
     <rect x="64" y="79" width="381" height="380" fill="url(#halo)"/>
-    <g id="luma-mark">
+    <g id="lumiv-mark">
     <g transform="rotate(10 311 315)">
       <rect x="140" y="210" width="282" height="202" rx="59" fill="#3950ab" opacity=".30" filter="url(#film-shadow)"/>
       <rect x="140" y="190" width="282" height="209" rx="57" fill="url(#film)" stroke="url(#film-rim)" stroke-width="2.5"/>

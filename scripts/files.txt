@@ -1,42 +1,57 @@
 .gitattributes
 .githooks/pre-push
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/PULL_REQUEST_TEMPLATE.md
+.github/dependabot.yml
 .github/workflows/release-candidate.yml
 .github/workflows/verify.yml
 .gitignore
+CHANGELOG.md
+CONTRIBUTING.md
 Cargo.lock
 Cargo.toml
+LICENSE
 README.md
+README_EN.md
 Register-Open-With.cmd
+SECURITY.md
 Unregister-Open-With.cmd
 assets/document-photo.ico
 assets/document-photo.svg
 assets/document-video.ico
 assets/document-video.svg
-assets/luma-mark.ico
-assets/luma-mark.png
-assets/luma-mark.svg
-assets/luma-taskbar.ico
-assets/luma-taskbar.svg
-assets/luma.ico
-assets/luma.svg
 assets/lumiv-home.jpg
 assets/lumiv-home.svg
+assets/lumiv-mark.ico
+assets/lumiv-mark.png
+assets/lumiv-mark.svg
+assets/lumiv-photo.jpg
+assets/lumiv-start.png
+assets/lumiv-video.jpg
+assets/lumiv-taskbar.ico
+assets/lumiv-taskbar.svg
+assets/lumiv.ico
+assets/lumiv.svg
 assets/make_document_icons.py
 assets/make_home_backdrop.py
 assets/win.rc
 build.rs
 docs/maintenance.md
+docs/portable.md
 docs/provenance.md
 installer/Associations.nsh
-installer/Luma.nsi
+installer/Lumiv.nsi
 installer/sync_associations.py
 notices/COPYRIGHT-library.html
 notices/INSTALLER-NOTICES.md
+notices/Lumiv.md
 notices/mingw-notices.txt
 notices/rust-MIT.txt
 notices/windows-rs-MIT.txt
 rust-toolchain.toml
 scripts/assets.sha256
+scripts/benchmark.py
 scripts/check.py
 scripts/files.txt
 scripts/release.py
@@ -48,3 +63,11 @@ src/movie.rs
 src/photo.rs
 src/render.rs
 src/win.rs
+retired assets/luma-mark.ico
+retired assets/luma-mark.png
+retired assets/luma-mark.svg
+retired assets/luma-taskbar.ico
+retired assets/luma-taskbar.svg
+retired assets/luma.ico
+retired assets/luma.svg
+retired installer/Luma.nsi

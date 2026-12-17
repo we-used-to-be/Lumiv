@@ -2,9 +2,9 @@
 // can build the application without the Explorer icon.
 use std::{env, path::PathBuf, process::Command};
 fn main() {
-    println!("cargo:rerun-if-changed=assets/luma.ico");
-    println!("cargo:rerun-if-changed=assets/luma-mark.ico");
-    println!("cargo:rerun-if-changed=assets/luma-taskbar.ico");
+    println!("cargo:rerun-if-changed=assets/lumiv.ico");
+    println!("cargo:rerun-if-changed=assets/lumiv-mark.ico");
+    println!("cargo:rerun-if-changed=assets/lumiv-taskbar.ico");
     println!("cargo:rerun-if-changed=assets/document-photo.ico");
     println!("cargo:rerun-if-changed=assets/document-video.ico");
     println!("cargo:rerun-if-changed=assets/win.rc");
@@ -32,7 +32,7 @@ fn main() {
             .arg(&obj);
     }
     match cmd.status() {
-        Ok(s) if s.success() => println!("cargo:rustc-link-arg-bin=luma={}", obj.display()),
+        Ok(s) if s.success() => println!("cargo:rustc-link-arg-bin=lumiv={}", obj.display()),
         Ok(_) => panic!("Failed to compile icon resource."),
         Err(_) => println!(
             "cargo:warning=Resource compiler not found, using the default application icon."

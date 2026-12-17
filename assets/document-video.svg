@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>Luma video document</title>
+  <title>Lumiv video document</title>
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#fdfefe"/><stop offset=".55" stop-color="#eef5fc"/><stop offset="1" stop-color="#dce9f7"/>

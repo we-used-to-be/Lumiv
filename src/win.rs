@@ -140,7 +140,7 @@ unsafe fn animate_client_area() -> bool {
 fn pref_path() -> Option<PathBuf> {
     Some(
         PathBuf::from(std::env::var_os("LOCALAPPDATA")?)
-            .join("Luma")
+            .join("Lumiv")
             .join("playback.txt"),
     )
 }
@@ -417,7 +417,7 @@ impl App {
         self.loaded_at = self.now();
         let p = std::path::absolute(&p).unwrap_or(p);
         let title = format!(
-            "{}  ·  Luma",
+            "{}  ·  Lumiv",
             p.file_name().unwrap_or_default().to_string_lossy()
         );
         let _ = SetWindowTextW(self.hwnd, &HSTRING::from(title));
@@ -1001,7 +1001,7 @@ unsafe fn start() -> Result<()> {
     let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     let _com = Apartment::init(COINIT_APARTMENTTHREADED)?;
     let inst = HINSTANCE(GetModuleHandleW(None)?.0);
-    let cls = w!("Luma.Picture.Movie");
+    let cls = w!("Lumiv.Picture.Movie");
     let wc = WNDCLASSW {
         lpfnWndProc: Some(wnd),
         hInstance: inst,
@@ -1113,7 +1113,7 @@ pub unsafe fn run() {
                 e.code().0,
                 e.message()
             )),
-            w!("Luma"),
+            w!("Lumiv"),
             MB_ICONERROR | MB_OK,
         );
     }
