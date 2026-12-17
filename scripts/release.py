@@ -184,6 +184,7 @@ def verify_installer(sevenzip, installer, payload):
         ("Lumiv.stage", "Lumiv.exe"),
         ("notices/Lumiv-GPL.txt", "LICENSE"),
         ("notices/Lumiv.md", "notices/Lumiv.md"),
+        ("notices/COPYRIGHT-library.txt", "notices/COPYRIGHT-library.txt"),
     ):
         inner = subprocess.check_output([sevenzip, "e", "-so", str(installer), member])
         if inner != payload[portable]:

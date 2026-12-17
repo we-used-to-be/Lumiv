@@ -115,6 +115,8 @@ Function ${prefix}CheckPaths
   Call ${prefix}GuardPlain
   Push "$INSTDIR\notices\COPYRIGHT-library.html"
   Call ${prefix}GuardPlain
+  Push "$INSTDIR\notices\COPYRIGHT-library.txt"
+  Call ${prefix}GuardPlain
   Push "$INSTDIR\notices\mingw-notices.txt"
   Call ${prefix}GuardPlain
   Push "$INSTDIR\notices\rust-MIT.txt"
@@ -174,6 +176,10 @@ Function CheckInstallOwner
       IfFileExists "$INSTDIR\notices\Lumiv-GPL.txt" collision
       IfFileExists "$INSTDIR\notices\Lumiv.md" collision
     ${EndIf}
+    ReadINIStr $1 "${MARKER}" "Install" "TextCopyright"
+    ${If} $1 != "1"
+      IfFileExists "$INSTDIR\notices\COPYRIGHT-library.txt" collision
+    ${EndIf}
     ReadINIStr $1 "${MARKER}" "Install" "Uninstalled"
     ${If} $1 == "1"
       ; Someone may have added one of our usual filenames after uninstall.
@@ -182,6 +188,7 @@ Function CheckInstallOwner
       IfFileExists "$INSTDIR\Uninstall.exe" collision
       IfFileExists "$INSTDIR\Uninstall.stage" collision
       IfFileExists "$INSTDIR\notices\COPYRIGHT-library.html" collision
+      IfFileExists "$INSTDIR\notices\COPYRIGHT-library.txt" collision
       IfFileExists "$INSTDIR\notices\mingw-notices.txt" collision
       IfFileExists "$INSTDIR\notices\rust-MIT.txt" collision
       IfFileExists "$INSTDIR\notices\windows-rs-MIT.txt" collision
@@ -273,7 +280,9 @@ Section "Lumiv（必选）" SEC_CORE
   IfErrors installed_warning
   ClearErrors
   SetOutPath "$INSTDIR\notices"
-  File "..\notices\COPYRIGHT-library.html"
+  File "..\notices\COPYRIGHT-library.txt"
+  IfErrors installed_warning
+  WriteINIStr "${MARKER}" "Install" "TextCopyright" "1"
   File "..\notices\mingw-notices.txt"
   File "..\notices\rust-MIT.txt"
   File "..\notices\windows-rs-MIT.txt"
@@ -392,6 +401,10 @@ Section "Uninstall"
     DeleteRegKey HKCU "${ARP}"
   ${EndIf}
   Delete "$INSTDIR\notices\COPYRIGHT-library.html"
+  ReadINIStr $0 "${MARKER}" "Install" "TextCopyright"
+  ${If} $0 == "1"
+    Delete "$INSTDIR\notices\COPYRIGHT-library.txt"
+  ${EndIf}
   Delete "$INSTDIR\notices\mingw-notices.txt"
   Delete "$INSTDIR\notices\rust-MIT.txt"
   Delete "$INSTDIR\notices\windows-rs-MIT.txt"

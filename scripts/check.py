@@ -90,7 +90,7 @@ def policy(*, historical=False):
 
 
 def limit(name):
-    return (2 if name == "notices/COPYRIGHT-library.html" else 1) * 1024 ** 2
+    return (2 if name in {"notices/COPYRIGHT-library.html", "notices/COPYRIGHT-library.txt"} else 1) * 1024 ** 2
 
 
 def inspect(name, blob, assets):

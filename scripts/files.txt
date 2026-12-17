@@ -43,7 +43,7 @@ docs/provenance.md
 installer/Associations.nsh
 installer/Lumiv.nsi
 installer/sync_associations.py
-notices/COPYRIGHT-library.html
+notices/COPYRIGHT-library.txt
 notices/INSTALLER-NOTICES.md
 notices/Lumiv.md
 notices/mingw-notices.txt
@@ -71,3 +71,4 @@ retired assets/luma-taskbar.svg
 retired assets/luma.ico
 retired assets/luma.svg
 retired installer/Luma.nsi
+retired notices/COPYRIGHT-library.html
